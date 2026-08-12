@@ -1,0 +1,825 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Press Start 2P', monospace;
+    background: #7564c4;
+    color: #fff;
+}
+
+/* ================= GENERAL ================= */
+
+.screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* ================= PASSWORD / LOGIN ================= */
+
+#password-screen {
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: #30204f;
+    overflow: hidden;
+}
+
+.login-background {
+    position: absolute;
+    inset: 0;
+    background-image: url("assets/decorations/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+.password-box {
+    width: min(420px, 90vw);
+    position: relative;
+    left: 12vw;
+    padding: 30px;
+    text-align: center;
+    z-index: 2;
+    background: rgba(255, 190, 220, 0.55);
+    border: 4px solid #ffd7eb;
+    border-radius: 20px;
+    box-shadow:
+        0 10px 0 rgba(93, 54, 121, 0.3),
+        0 0 30px rgba(255, 190, 230, 0.4);
+}
+
+.password-box h1 {
+    font-size: clamp(16px, 3vw, 24px);
+    line-height: 1.6;
+    margin-bottom: 25px;
+    color: #fff;
+}
+
+.password-display {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.password-display span {
+    width: 45px;
+    height: 45px;
+    background: #ffd3e8;
+    border: 3px solid #fff;
+    border-radius: 10px;
+    color: #c85c9b;
+    font-size: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.keypad button {
+    height: 55px;
+    border: none;
+    border-radius: 15px;
+    background: #ffd0e5;
+    color: #9d568f;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #c77ca8;
+    transition: 0.1s;
+}
+
+.keypad button:hover {
+    transform: translateY(-2px);
+    background: #ffe1ef;
+}
+
+.keypad button:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #c77ca8;
+}
+
+#password-error {
+    margin-top: 15px;
+    min-height: 18px;
+    font-size: 10px;
+    color: #ffebf5;
+}
+
+/* ================= SPRITE SYSTEM ================= */
+
+.character-sprite {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    margin: 0 auto;
+}
+
+.sprite-standing {
+    width: 380px;
+    height: 475px;
+    background-image: url("assets/characters/rana-hima-idle.png");
+    background-size: 1520px 475px;
+    background-repeat: no-repeat;
+    animation: playTwoFrames 2.2s steps(2) infinite;
+}
+
+@keyframes playTwoFrames {
+    from {
+        background-position: 0px 0px;
+    }
+    to {
+        background-position: -760px 0px;
+    }
+}
+
+.sprite-hug {
+    width: 360px;
+    height: 530px;
+    background-image: url("assets/characters/rana-hima-hug-idle.png");
+    background-size: 1440px 530px;
+    background-repeat: no-repeat;
+    animation: playHugSprite 6.0s steps(4) infinite;
+}
+
+@keyframes playHugSprite {
+    from {
+        background-position: 0px 0px;
+    }
+    to {
+        background-position: -1440px 0px;
+    }
+}
+
+.sprite-sitting {
+    width: 340px;
+    height: auto;
+    image-rendering: pixelated;
+    display: block;
+    margin: 0 auto;
+}
+
+/* ================= LOBBY ================= */
+
+#lobby-screen {
+    justify-content: center;
+    align-items: center;
+}
+
+.lobby-content {
+    width: 90%;
+    max-width: 900px;
+    height: 90%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 0;
+}
+
+.birthday-title h1 {
+    text-align: center;
+    font-size: clamp(18px, 4vw, 38px);
+    color: #ffb6d4;
+    text-shadow:
+        3px 3px 0 #794b99,
+        -1px -1px 0 #fff;
+}
+
+.lobby-characters {
+    position: relative;
+    width: min(600px, 90vw);
+    height: 45%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ================= DIALOGUE ================= */
+
+.dialogue-box {
+    width: min(650px, 90vw);
+    padding: 25px;
+    text-align: center;
+    background: #fff0f7;
+    color: #85528e;
+    border: 5px solid #ffb6d4;
+    box-shadow: 0 7px 0 #9d649b;
+}
+
+.dialogue-box p {
+    line-height: 1.7;
+    font-size: clamp(11px, 2vw, 17px);
+}
+
+#dialogue {
+    color: #e45c9c;
+    margin-bottom: 10px;
+}
+
+#ready-button {
+    margin-top: 20px;
+    padding: 14px 25px;
+    border: 3px solid #d86ba7;
+    background: #ffb6d4;
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #ad5d91;
+}
+
+#ready-button:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #ad5d91;
+}
+
+/* ================= READY ================= */
+
+#ready-screen {
+    justify-content: center;
+    align-items: center;
+}
+
+.ready-content {
+    text-align: center;
+    width: 90%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ready-content h1 {
+    font-size: clamp(20px, 5vw, 42px);
+    color: #ffb9d6;
+    text-shadow: 3px 3px 0 #754d93;
+    margin-bottom: 20px;
+}
+
+.ready-characters {
+    min-height: 340px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.choice-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.choice-buttons button {
+    padding: 15px 30px;
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+#yes-button {
+    background: #ff9fc5;
+    color: white;
+    box-shadow: 0 5px 0 #bd618e;
+}
+
+#no-button {
+    background: #d7a6c3;
+    color: white;
+    position: relative;
+    transition: 0.15s;
+}
+
+#no-message {
+    min-height: 20px;
+    margin-top: 20px;
+    color: white;
+    font-size: 11px;
+}
+
+/* ================= MEMORIES SCREEN ================= */
+
+#memory-screen {
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    background-color: #795797;
+    overflow: hidden;
+}
+
+.pixel-background {
+    position: absolute;
+    inset: 0;
+    background-image: url("assets/decorations/background2.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+.memory-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 10px 20px;
+    box-sizing: border-box;
+}
+
+/* Title Styling */
+.memory-title {
+    font-size: clamp(14px, 3.5vw, 22px);
+    color: #fff;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.memory-title span {
+    background-color: #ffb9d6;
+    padding: 8px 16px;
+    border-radius: 8px;
+    display: inline-block;
+    border: 3px solid #ffb9d6;
+    color: #ae6e97;
+}
+
+/* Photo Grid Container — Expanded to max width for extra large display */
+#photo-grid {
+    width: 100%;
+    max-width: 1600px;
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    align-items: center;
+    justify-items: center;
+    padding: 0 10px;
+    box-sizing: border-box;
+}
+
+.memory-window {
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Pixel Frame Container */
+.pixel-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 32px solid transparent;
+    border-image-source: url("assets/decorations/window_frame_empty.png");
+    border-image-slice: 32;
+    border-image-repeat: stretch;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    image-rendering: pixelated;
+}
+
+.pixel-frame:hover {
+    transform: scale(1.03);
+}
+
+.pixel-frame.custom-frame {
+    border: none;
+}
+
+/* Photo Crop Box Base (Sits behind the frame overlay) */
+.photo-crop-box {
+    position: absolute;
+    overflow: hidden;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Frame Overlay (Sits on top of the photo) */
+.frame-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+/* Precise Symmetrical Frame Cutout Coordinates */
+
+/* Frame 1 (House & Hearts) */
+.frame-style-1 .photo-crop-box {
+    top: 22%;
+    left: 17%;
+    right: 17%;
+    bottom: 18%;
+    border-radius: 0;
+}
+
+/* Frame 2 (Graduation Ribbon) */
+.frame-style-2 .photo-crop-box {
+    top: 29%;
+    left: 16%;
+    right: 16%;
+    bottom: 16%;
+    border-radius: 0;
+}
+
+/* Frame 3 (Rainbow & Stars) */
+.frame-style-3 .photo-crop-box {
+    top: 14%;
+    left: 14%;
+    right: 14%;
+    bottom: 15%;
+    border-radius: 0;
+}
+
+/* Default frame cutout for non-custom pages */
+.pixel-frame:not(.custom-frame) .photo-crop-box {
+    inset: 0;
+    border-radius: 0;
+}
+
+.memory-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: auto;
+}
+
+/* Captions */
+.memory-caption {
+    width: 100%;
+    margin-top: 12px;
+    background-color: #fff0f7;
+    color: #ae6e97;
+    padding: 10px 12px;
+    border: 3px solid #ffb9d6;
+    border-radius: 8px;
+    font-size: clamp(8px, 1.3vw, 11px);
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Navigation */
+.memory-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: auto;
+    padding-bottom: 10px;
+    position: relative;
+}
+
+.memory-nav-arrows {
+    display: flex;
+    gap: 15px;
+    margin: 0 auto; /* This centers the arrows block nicely in the middle space */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.nav-arrow {
+    width: 48px;
+    height: 48px;
+    background-color: #ffdbe9;
+    border: 4px solid #ffb9d6;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+    font-family: inherit;
+}
+
+.nav-arrow span {
+    font-size: 16px;
+    color: #e2759e;
+}
+
+.next-btn {
+    margin-left: auto; /* Pushes the NEXT button to the far right corner */
+    padding: 14px 32px;
+    background-color: #ff9fc5;
+    color: white;
+    border: none;
+    font-family: inherit;
+    font-size: 12px;
+    border-radius: 10px;
+    box-shadow: 0 5px 0 #cf76a8;
+    cursor: pointer;
+}
+
+.next-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #cf76a8;
+}
+/* Photo Modal / Preview */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    padding-top: 40px;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close-modal:hover {
+    color: #ff9fc5;
+}
+
+/* ================= MESSAGE SCREEN & ENVELOPE ================= */
+
+#message-screen {
+    justify-content: center;
+    align-items: center;
+}
+
+.message-content {
+    width: 90%;
+    max-width: 750px;
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 20px;
+}
+
+.message-characters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.message-card {
+    background: #fff0f7;
+    border: 5px solid #ffb6d4;
+    box-shadow: 0 8px 0 #9d649b;
+    padding: 25px;
+    color: #693772;
+    max-height: 52vh;
+    overflow-y: auto;
+    border-radius: 12px;
+}
+
+.message-card h2 {
+    font-size: clamp(14px, 2.5vw, 20px);
+    color: #e45c9c;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.message-text p {
+    font-size: clamp(9px, 1.8vw, 12px);
+    line-height: 1.8;
+}
+
+.back-to-memories-btn {
+    padding: 12px 20px;
+    background: #ffb3d2;
+    color: white;
+    border: 3px solid #fff;
+    font-family: inherit;
+    font-size: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #a75f91;
+}
+
+/* Custom Scrollbar for Message Box */
+.message-card::-webkit-scrollbar {
+    width: 8px;
+}
+
+.message-card::-webkit-scrollbar-track {
+    background: #ffdbe9;
+}
+
+.message-card::-webkit-scrollbar-thumb {
+    background: #ff85b3;
+    border-radius: 4px;
+}
+
+/* Envelope Container & Animation */
+.envelope-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    animation: heartToEnvelopeSeq 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.pixel-envelope {
+    position: relative;
+    width: 220px;
+    height: 150px;
+    background: #ffb6d4;
+    border: 4px solid #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 0 #9d649b, 0 0 25px rgba(255, 182, 212, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.pixel-envelope:hover {
+    transform: scale(1.05);
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    background: #ff9fc5;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    border-top: 4px solid #fff;
+    transform-origin: top;
+    transition: transform 0.4s ease 0.2s;
+}
+
+.pixel-envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope-heart {
+    position: absolute;
+    z-index: 5;
+    font-size: 32px;
+    color: #e45c9c;
+    text-shadow: 2px 2px 0 #fff;
+    animation: heartPulse 1.5s infinite;
+}
+
+.envelope-hint {
+    margin-top: 15px;
+    font-size: 11px;
+    color: #fff;
+    text-shadow: 2px 2px 0 #794b99;
+    animation: fadeInOut 2s infinite;
+}
+
+@keyframes heartToEnvelopeSeq {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Letter Card Wrapper */
+.letter-card-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= WORLD BACKGROUND ================= */
+
+#lobby-screen,
+#ready-screen,
+#message-screen {
+    background-image: url("assets/decorations/world-background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+    #photo-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        overflow-y: auto;
+    }
+
+    .memory-window {
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+    .password-box {
+        padding: 20px;
+        width: min(360px, 88vw);
+        left: 0;
+    }
+
+    .keypad button {
+        height: 48px;
+    }
+
+    .lobby-content {
+        padding: 25px 0;
+    }
+
+    .dialogue-box {
+        padding: 15px;
+    }
+
+    .sprite-standing {
+        transform: scale(0.75);
+    }
+
+    .sprite-hug,
+    .sprite-sitting {
+        transform: scale(0.85);
+    }
+}
+.rounded-photo {
+    border-radius: 16px;
+    object-fit: cover;
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Rana ♡</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= PASSWORD ================= -->
+    <section id="password-screen" class="screen active">
+
+        <!-- Pixel-art background -->
+        <div class="login-background"></div>
+
+        <!-- Password keypad -->
+        <div class="password-box">
+            <h1>GUESS THE PASSWORD</h1>
+
+            <div class="password-display">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="keypad">
+                <button onclick="pressKey('1')">1</button>
+                <button onclick="pressKey('2')">2</button>
+                <button onclick="pressKey('3')">3</button>
+
+                <button onclick="pressKey('4')">4</button>
+                <button onclick="pressKey('5')">5</button>
+                <button onclick="pressKey('6')">6</button>
+
+                <button onclick="pressKey('7')">7</button>
+                <button onclick="pressKey('8')">8</button>
+                <button onclick="pressKey('9')">9</button>
+
+                <button onclick="clearPassword()">✕</button>
+                <button onclick="pressKey('0')">0</button>
+                <button onclick="submitPassword()">♡</button>
+            </div>
+
+            <p id="password-error"></p>
+        </div>
+
+    </section>
+
+    <!-- ================= LOBBY ================= -->
+    <section id="lobby-screen" class="screen">
+
+        <div class="lobby-content">
+
+            <div class="birthday-title">
+                <h1>HAPPY BIRTHDAY, RANA</h1>
+            </div>
+
+            <div class="characters lobby-characters">
+                <!-- Cropped & Animated Sprite: Standing Pair -->
+                <div class="character-sprite sprite-standing sprite-idle" aria-label="Hima and Rana Standing"></div>
+            </div>
+
+            <div class="dialogue-box">
+                <p id="dialogue">
+                    RANAAA
+                </p>
+
+                <p id="dialogue-sub">
+                    i genuinley made something<br>
+                    gamda moot
+                </p>
+
+                <button id="ready-button" onclick="showReady()">
+                    ready?
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= READY SCREEN ================= -->
+    <section id="ready-screen" class="screen">
+
+        <div class="ready-content">
+
+            <h1>ARE YOU READY?</h1>
+
+            <div class="ready-characters">
+                <!-- Cropped & Animated Sprite: Hugging Pair -->
+                <div class="character-sprite sprite-hug sprite-idle" aria-label="Rana and Hima Hugging"></div>
+            </div>
+
+            <div class="choice-buttons">
+
+                <button id="yes-button" onclick="startMemories()">
+                    YES ♡
+                </button>
+
+                <button id="no-button"
+                        onmouseenter="moveNoButton()"
+                        onclick="noButtonClicked()">
+                    NO 💔
+                </button>
+
+            </div>
+
+            <p id="no-message"></p>
+
+        </div>
+
+    </section>
+
+    <!-- ================= MEMORY SECTION ================= -->
+    <section id="memory-screen" class="screen">
+
+        <!-- Custom Background Scene -->
+        <div class="pixel-background"></div>
+
+        <div class="memory-content">
+
+            <!-- Title Header styled via CSS -->
+            <h1 class="pixel-text memory-title"><span>💖 OUR MEMORIES 💖</span></h1>
+
+            <!-- Dynamic Photo Grid -->
+            <div id="photo-grid">
+                <!-- Photos & pixel frames populated dynamically by JS -->
+            </div>
+
+            <!-- Bottom Navigation Bar -->
+            <div class="memory-nav">
+                <div class="memory-nav-arrows">
+                    <button class="nav-arrow left" id="prev-page" onclick="previousPage()">
+                        <span>◀</span>
+                    </button>
+                    <button class="nav-arrow right" id="next-page" onclick="nextPage()">
+                        <span>▶</span>
+                    </button>
+                </div>
+
+                <button class="pixel-button next-btn" id="next-message-btn" onclick="showScreen('message-screen')">
+                    NEXT
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Photo Preview Modal -->
+        <div id="photo-modal" class="modal">
+            <span class="close-modal">&times;</span>
+            <img class="modal-content" id="img01" alt="Memory Preview">
+        </div>
+
+    </section>
+
+    <!-- ================= BIRTHDAY MESSAGE SCREEN ================= -->
+    <div id="message-screen" class="screen">
+    <div class="message-content">
+        <!-- Single Fixed Character Display (Using standalone image tag now) -->
+        <div class="message-characters">
+            <img src="assets/decorations/rana-hima-sitting.png" alt="Rana and Hima sitting together" class="sprite-sitting">
+        </div>
+
+        <!-- Envelope (Shown on screen entry) -->
+        <div id="envelope-container" class="envelope-container" onclick="openEnvelope()">
+            <div class="pixel-envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body"></div>
+                <div class="envelope-heart">♥</div>
+            </div>
+            <p class="envelope-hint">Click to open your letter ♡</p>
+        </div>
+
+        <!-- Letter Card (Revealed after clicking envelope) -->
+        <div id="letter-card-wrapper" class="letter-card-wrapper" style="display: none;">
+            <div class="message-card">
+                <h2>Happy 25th Birthday, Rana! ♥</h2>
+                <div class="message-text">
+                    <p>Happy birthday to the most amazing Rana in the world. Kol sana we enty tayeba ya 7abibty ♥</p>
+                    <p>I lowkey miss you begad. It feels like forever since you were here. Emta hateegy tenawarena tany? Konty 3amla roo7 lel beit we bazaly kteer ma7adesh bera3em 3alaya except Bebo tab3an 😭</p>
+                    <p>Bas begad, I hope you know how much I love you and how much you mean to me. Enty mesh bas okhty, enty one of the people I can always count on, and honestly the house doesn't feel the same when you're not around.</p>
+                    <p>I'm genuinely so lucky to have you as my sister, and I hope you know that no matter how much time passes or how far away we are, you'll always have me by your side.</p>
+                    <p>You deserve so much happiness, love, success, and all the good things in the world. And hopefully, you come back soon!</p>
+                </div>
+            </div>
+            <button class="back-to-memories-btn" onclick="startMemories()">« Back to Memories</button>
+        </div>
+    </div>
+    </div>
+
+    <audio id="background-music"
+           src="assets/music/background.mp3"
+           loop>
+    </audio>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
